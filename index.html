@@ -3,37 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>快乐韩国语1</title>
-    <link rel="stylesheet" href="style.css">
+    <title>快乐韩国语1 - 可调语速</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f4f8;
+        }
+        .card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 80%;
+            max-width: 420px;
+        }
+        .korean-word {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .chinese-meaning {
+            font-size: 28px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .speed-box {
+            margin: 15px 0;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            margin: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3182ce;
+        }
+        input[type="range"] {
+            width: 80%;
+            margin: 10px 0;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <!-- 单词区 -->
-        <div class="box" id="wordBox">
-            <div id="korean"></div>
-            <div id="chinese"></div>
-            <div class="btn-group">
-                <button onclick="playVoice()">发音</button>
-                <button onclick="prevWord()">上一个</button>
-                <button onclick="nextWord()">下一个</button>
-                <button onclick="resetProgress()">重置</button>
-                <button onclick="toggleMode()">切换：单词/课文</button>
-            </div>
+    <div class="card">
+        <div class="korean-word" id="koreanWord">학생</div>
+        <div class="chinese-meaning" id="chineseMeaning">学生</div>
+
+        <!-- 语速调节区域 -->
+        <div class="speed-box">
+            <label>朗读语速：<span id="speedText">0.8</span> 倍</label>
+            <br>
+            <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="0.8">
         </div>
 
-        <!-- 课文区（默认隐藏） -->
-        <div class="box" id="textBox" style="display: none;">
-            <div id="lessonTitle"></div>
-            <div id="koText"></div>
-            <div id="cnText"></div>
-            <div class="btn-group">
-                <button onclick="prevText()">上一课</button>
-                <button onclick="nextText()">下一课</button>
-                <button onclick="toggleMode()">切换：单词/课文</button>
-            </div>
+        <div>
+            <button onclick="playPronunciation()">发音</button>
+            <button onclick="prevWord()">上一个</button>
+            <button onclick="nextWord()">下一个</button>
+        </div>
+        <div style="margin-top:10px">
+            <button onclick="resetWord()">重置</button>
+            <button onclick="toggleMode()">切换：单词/课文</button>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        // 单词列表，自行增删即可
+        const wordList = [
+            { korean: "학생", chinese: "学生" },
+            { korean: "선생님", chinese: "老师" },
+            { korean: "학교", chinese: "学校" },
+            { korean: "가다", chinese: "去" },
+            { korean: "오다", chinese: "来" }
+        ];
+
+        let currentIndex = 0;
+        let mode = "word";
+        let speed = 0.8; // 默认语速
+
+        const speedRange = document.getElementById('speedRange');
+        const speedText = document.getElementById('speedText');
+
+        // 同步显示当前语速
+        speedRange.addEventListener('input', function(){
+            speed = parseFloat(this.value);
+            speedText.innerText = speed.toFixed(1);
+        });
+
+        // 更新单词显示
+        function updateWord() {
+            document.getElementById("koreanWord").textContent = wordList[currentIndex].korean;
+            document.getElementById("chineseMeaning").textContent = wordList[currentIndex].chinese;
+        }
+
+        // 发音 + 应用设置语速
+        function playPronunciation() {
+            const word = wordList[currentIndex].korean;
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = "ko-KR";
+            utterance.rate = speed;
+            speechSynthesis.speak(utterance);
+        }
+
+        function prevWord() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateWord();
+            }
+        }
+
+        function nextWord() {
+            if (currentIndex < wordList.length - 1) {
+                currentIndex++;
+                updateWord();
+            }
+        }
+
+        function resetWord() {
+            currentIndex = 0;
+            updateWord();
+        }
+
+        function toggleMode() {
+            mode = mode === "word" ? "text" : "word";
+            alert(`已切换到：${mode === "word" ? "单词模式" : "课文模式"}`);
+        }
+
+        // 初始化
+        updateWord();
+    </script>
 </body>
 </html>
