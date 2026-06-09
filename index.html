@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快乐韩国语1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 单词区 -->
+        <div class="box" id="wordBox">
+            <div id="korean"></div>
+            <div id="chinese"></div>
+            <div class="btn-group">
+                <button onclick="playVoice()">发音</button>
+                <button onclick="prevWord()">上一个</button>
+                <button onclick="nextWord()">下一个</button>
+                <button onclick="resetProgress()">重置</button>
+                <button onclick="toggleMode()">切换：单词/课文</button>
+            </div>
+        </div>
+
+        <!-- 课文区（默认隐藏） -->
+        <div class="box" id="textBox" style="display: none;">
+            <div id="lessonTitle"></div>
+            <div id="koText"></div>
+            <div id="cnText"></div>
+            <div class="btn-group">
+                <button onclick="prevText()">上一课</button>
+                <button onclick="nextText()">下一课</button>
+                <button onclick="toggleMode()">切换：单词/课文</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
